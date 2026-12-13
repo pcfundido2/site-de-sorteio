@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2e22">
+<title>Amigo Secreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0f2e22; --pine2:#17402f; --berry:#b8283f; --gold:#f0b94a; --snow:#f4f7f3; --mist:#a9c1b4;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--snow);
+  background:radial-gradient(900px 500px at 50% -10%,var(--pine2),var(--pine) 70%) fixed;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+main{width:100%;max-width:520px;text-align:center}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2.2rem,11vw,3.6rem);line-height:1;letter-spacing:-.02em;margin-top:6px}
+h1 span{color:var(--gold)}
+.sub{color:var(--mist);margin:14px auto 24px;max-width:32ch;line-height:1.5;font-size:clamp(.98rem,3.8vw,1.05rem)}
+.gift{width:clamp(64px,20vw,84px);height:auto;margin:0 auto;display:block}
+
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.tag{
+  position:relative;font:700 clamp(1rem,4.2vw,1.1rem) 'DM Sans',system-ui,sans-serif;color:var(--pine);background:var(--snow);
+  border:0;border-radius:6px 18px 18px 6px;min-height:58px;padding:14px 14px 14px 32px;cursor:pointer;text-align:left;
+  overflow-wrap:anywhere;touch-action:manipulation;transition:transform .15s,background .15s;
+}
+.tag::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--pine)}
+.tag:active{transform:scale(.97)}
+@media (hover:hover){.tag:hover{transform:translateY(-2px);background:#fff}}
+.tag.wide{grid-column:1/-1}
+.tag:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(20px,6vw,30px) clamp(16px,5vw,24px);margin-top:8px}
+.panel h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(1.4rem,6vw,1.7rem);margin-bottom:8px;overflow-wrap:anywhere}
+.panel p{color:var(--mist);line-height:1.5}
+.row{display:flex;gap:10px;margin-top:22px}
+.row .btn{flex:1}
+.btn{font:700 1rem 'DM Sans',system-ui,sans-serif;border:0;border-radius:999px;min-height:54px;padding:14px 20px;cursor:pointer;touch-action:manipulation}
+.btn.go{background:var(--berry);color:#fff}
+.btn.go:active{background:#cf3049}
+.btn.go[disabled]{opacity:.6}
+.btn.ghost{background:transparent;color:var(--snow);border:1px solid rgba(255,255,255,.3)}
+.btn.full{width:100%;margin-top:18px}
+
+.result{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2rem,11vw,3.4rem);color:var(--gold);margin:14px 0 6px;line-height:1.05;overflow-wrap:anywhere;animation:pop .5s cubic-bezier(.2,1.4,.4,1);transition:filter .2s}
+.result.blur{filter:blur(14px);user-select:none}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.hint{font-size:.9rem;color:var(--mist);margin-top:16px}
+.msg{color:var(--mist);margin-top:20px;line-height:1.5}
+.msg.err{color:#ffb4bf}
+.progress{color:var(--mist);font-size:.9rem;margin-top:20px}
+.spinner{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--gold);margin:30px auto;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="gift" viewBox="0 0 84 84" aria-hidden="true">
+    <rect x="10" y="34" width="64" height="42" rx="4" fill="#b8283f"/>
+    <rect x="6" y="24" width="72" height="16" rx="4" fill="#d13a52"/>
+    <rect x="37" y="24" width="10" height="52" fill="#f0b94a"/>
+    <path d="M42 24C30 24 20 18 26 11c6-6 14 4 16 13zM42 24c12 0 22-6 16-13-6-6-14 4-16 13z" fill="none" stroke="#f0b94a" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <h1>Amigo <span>Secreto</span></h1>
+
+  <section id="loading"><div class="spinner" role="status" aria-label="Carregando"></div></section>
+
+  <section id="pick" class="hidden">
+    <p class="sub">Escolha o seu nome para descobrir quem você vai presentear.</p>
+    <div class="list" id="list"></div>
+    <p class="msg hidden" id="empty">Todo mundo já sorteou. Boas festas!</p>
+    <p class="progress" id="progress"></p>
+  </section>
+
+  <section id="confirm" class="hidden">
+    <div class="panel">
+      <h2 id="cq"></h2>
+      <p>Cada nome só pode ser revelado uma vez. Confirme que é você mesmo.</p>
+      <div class="row">
+        <button class="btn ghost" id="no">Voltar</button>
+        <button class="btn go" id="yes">Sim, sou eu</button>
+      </div>
+      <p class="msg err hidden" id="cerr"></p>
+    </div>
+  </section>
+
+  <section id="reveal" class="hidden">
+    <div class="panel">
+      <p id="rwho"></p>
+      <div class="result" id="rname"></div>
+      <p id="rnote"></p>
+      <button class="btn ghost full" id="toggle">Esconder resultado</button>
+      <p class="hint">Guarde segredo. O resultado fica salvo neste aparelho.</p>
+    </div>
+  </section>
+
+  <section id="error" class="hidden">
+    <p class="msg err" id="errtxt"></p>
+    <button class="btn go full" id="retry">Tentar de novo</button>
+  </section>
+</main>
+
+<script>
+/* ====== CONFIGURE AQUI (Supabase > Project Settings > API) ====== */
+const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
+const SUPABASE_KEY = "sb_publishable_NV4g46z6JuxgPFnWNtPJUQ_TDLHEhwk";
+/* ================================================================ */
+
+const FIRST_NAME_LABEL = {};                 // para trocar o nome exibido, se quiser
+const show = n => FIRST_NAME_LABEL[n] || n;
+const KEY = "amigo-secreto-v2";
+const $ = id => document.getElementById(id);
+const SECTIONS = ["loading","pick","confirm","reveal","error"];
+const view = v => SECTIONS.forEach(s => $(s).classList.toggle("hidden", s !== v));
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } };
+const save = st => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+let state = load();      // { me, target }
+let picked = null;
+
+async function rpc(fn, args){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(args || {})
+  });
+  let body = null;
+  try { body = await res.json(); } catch(e){}
+  if(!res.ok){
+    const err = new Error((body && body.message) || "Erro de conexão");
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+function showResult(me, target){
+  $("rwho").textContent = me === "Marcelo e Natália" ? "Vocês dois tiraram" : show(me) + ", você tirou";
+  $("rname").textContent = show(target);
+  $("rname").classList.remove("blur");
+  $("toggle").textContent = "Esconder resultado";
+  $("rnote").textContent = target === "Marcelo e Natália" ? "O presente vale para o casal, escolha algo que sirva aos dois." : "";
+  view("reveal");
+}
+
+function renderList(rows){
+  const open = rows.filter(r => !r.revealed);
+  const box = $("list"); box.innerHTML = "";
+  open.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "tag" + (r.name.length > 14 ? " wide" : "");
+    b.textContent = show(r.name);
+    b.onclick = () => {
+      picked = r.name;
+      $("cq").textContent = "Você é " + show(r.name) + "?";
+      $("cerr").classList.add("hidden");
+      $("yes").disabled = false;
+      view("confirm");
+    };
+    box.appendChild(b);
+  });
+  $("empty").classList.toggle("hidden", open.length > 0);
+  $("progress").textContent = rows.length ? (rows.length - open.length) + " de " + rows.length + " já sortearam" : "";
+  view("pick");
+}
+
+async function init(){
+  if(state.me && state.target){ showResult(state.me, state.target); return; }
+  view("loading");
+  try{
+    if(SUPABASE_URL.includes("SEU-PROJETO")) throw new Error("Configure SUPABASE_URL e SUPABASE_KEY no index.html.");
+    renderList(await rpc("list_participants"));
+  }catch(e){
+    $("errtxt").textContent = "Não foi possível carregar a lista. " + e.message;
+    view("error");
+  }
+}
+
+$("no").onclick = () => { picked = null; init(); };
+$("retry").onclick = init;
+$("toggle").onclick = () => {
+  const hidden = $("rname").classList.toggle("blur");
+  $("toggle").textContent = hidden ? "Mostrar resultado" : "Esconder resultado";
+};
+$("yes").onclick = async () => {
+  if(!picked) return;
+  $("yes").disabled = true;
+  try{
+    const target = await rpc("reveal", { p_name: picked });
+    state = { me: picked, target };
+    save(state);
+    showResult(picked, target);
+  }catch(e){
+    const taken = /ALREADY_REVEALED/.test(e.message);
+    $("cerr").textContent = taken
+      ? "Esse nome já foi revelado em outro aparelho. Se foi você, peça pro Eduardo liberar de novo."
+      : "Não deu certo. Verifique a conexão e tente de novo.";
+    $("cerr").classList.remove("hidden");
+    $("yes").disabled = false;
+  }
+};
+
+init();
+</script>
+</body>
+</html>
